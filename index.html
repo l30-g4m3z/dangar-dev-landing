@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dangar.dev · Software a la medida, automatización e IA aplicada</title>
+<meta name="description" content="Software a la medida, automatización e IA aplicada para negocios que quieren dejar de repetir tareas. Escríbenos por WhatsApp y cuéntanos qué te quita más tiempo.">
+<meta name="theme-color" content="#0E0F12">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="dangar.dev · Código que trabaja por ti">
+<meta property="og:description" content="Software a la medida, automatización e IA aplicada.">
+<meta property="og:image" content="https://dangar.dev/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/Montserrat-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Montserrat';src:url('assets/fonts/Montserrat-Variable.woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Inter';src:url('assets/fonts/Inter-Variable.woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/JetBrainsMono-Variable.woff2');font-weight:100 800;font-display:swap}
+
+:root{
+  --ink:#0E0F12;--graphite:#24262B;--slate:#5A606B;--fog:#9AA0AA;--line:#E2E5EA;--paper:#F5F6F8;--cursor:#2B59FF;--cursor-soft:#8EA6FF;
+  --max:1120px;--pad:clamp(20px,5vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--paper);font-family:'Inter',system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--cursor-soft);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:500}
+.display{font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:-.025em;line-height:1.05}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.04em;color:var(--fog);text-transform:lowercase}
+.caret{display:inline-block;width:.5em;height:.1em;background:var(--cursor);margin-left:.07em;vertical-align:baseline;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.dots{background-image:radial-gradient(circle,rgba(245,246,248,.09) 1.4px,transparent 1.8px);background-size:30px 30px}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:'Inter',sans-serif;font-weight:600;font-size:16px;text-decoration:none;padding:14px 24px;border-radius:10px;border:1.5px solid transparent;transition:transform .15s,background .15s,border-color .15s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--cursor);color:#fff}
+.btn-primary:hover{background:#3d68ff}
+.btn-ghost{border-color:var(--graphite);color:var(--paper)}
+.btn-ghost:hover{border-color:var(--fog)}
+.btn svg{width:20px;height:20px;fill:currentColor}
+
+/* nav */
+header.top{position:sticky;top:0;z-index:10;background:rgba(14,15,18,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--graphite)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+header.top img{height:26px;width:auto}
+header.top nav{display:flex;align-items:center;gap:28px}
+header.top nav a.link{font-size:15px;color:var(--fog);text-decoration:none}
+header.top nav a.link:hover{color:var(--paper)}
+header.top .btn{padding:9px 18px;font-size:15px}
+
+/* hero */
+.hero{position:relative;padding:clamp(56px,10vw,120px) 0 clamp(64px,9vw,110px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,76px);margin:18px 0 24px}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:var(--fog);max-width:34em;margin-bottom:36px}
+.hero p.lead strong{color:var(--paper);font-weight:500}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px}
+.hero small{display:block;margin-top:22px;font-size:14px;color:var(--slate)}
+
+/* terminal */
+.term{background:#14161A;border:1px solid var(--graphite);border-radius:14px;box-shadow:0 30px 80px -30px rgba(43,89,255,.28);overflow:hidden}
+.term-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--graphite)}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:var(--graphite)}
+.term-bar span{margin-left:8px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--slate)}
+.term pre{font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.85;padding:20px 22px 24px;color:var(--fog);white-space:pre-wrap;overflow-wrap:anywhere}
+.term .p{color:var(--cursor-soft)}
+.term .ok{color:var(--paper)}
+.term .c{color:var(--slate)}
+.term-note{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--slate);margin-top:12px;text-align:right}
+
+/* secciones */
+section{padding:clamp(64px,9vw,112px) 0}
+.sec-head{max-width:640px;margin-bottom:clamp(36px,5vw,56px)}
+.sec-head h2{font-size:clamp(30px,4.2vw,46px);margin-top:14px}
+.sec-head p{color:var(--fog);margin-top:16px}
+
+.services{border-top:1px solid var(--graphite)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#14161A;border:1px solid var(--graphite);border-radius:14px;padding:30px 28px 32px;display:flex;flex-direction:column;gap:14px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:#3a3e46;transform:translateY(-2px)}
+.card .n{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cursor-soft)}
+.card h3{font-family:'Montserrat',sans-serif;font-weight:600;font-size:23px;letter-spacing:-.015em;line-height:1.2}
+.card p{color:var(--fog);font-size:16px}
+.card ul{list-style:none;margin-top:auto;padding-top:14px;border-top:1px solid var(--graphite);display:grid;gap:8px;font-size:14.5px;color:var(--paper)}
+.card li::before{content:"→";font-family:'JetBrains Mono',monospace;color:var(--cursor-soft);margin-right:10px}
+
+/* proceso */
+.process{background:var(--paper);color:var(--ink)}
+.process .eyebrow{color:var(--slate)}
+.process .sec-head p{color:var(--slate)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);counter-reset:s}
+.step{padding:28px 24px 8px 0;border-right:1px solid var(--line);margin-right:24px}
+.step:last-child{border-right:0;margin-right:0}
+.step b{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500;color:var(--cursor)}
+.step h3{font-family:'Montserrat',sans-serif;font-weight:600;font-size:20px;margin:10px 0 8px;letter-spacing:-.01em}
+.step p{color:var(--slate);font-size:15.5px}
+
+/* cta */
+.cta{background:var(--cursor);color:#fff;position:relative;overflow:hidden}
+.cta .wrap{display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.cta .wrap>div:first-child{flex:1 1 420px}
+.cta .wrap>div:last-child{flex:0 0 auto}
+.cta h2{font-size:clamp(30px,4.4vw,52px);max-width:13em}
+.cta p{margin-top:14px;color:rgba(255,255,255,.82);max-width:30em}
+.cta .btn{background:var(--ink);color:var(--paper);padding:17px 30px;font-size:17px}
+.cta .btn:hover{background:#000}
+.cta .alt{display:block;margin-top:14px;font-size:15px;color:rgba(255,255,255,.88);text-align:left}
+
+/* footer */
+footer{padding:48px 0 40px;border-top:1px solid var(--graphite)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:28px}
+footer img{height:24px;width:auto;margin-bottom:14px}
+footer p,footer a{font-size:14.5px;color:var(--fog);text-decoration:none}
+footer a:hover{color:var(--paper)}
+footer .cols{display:flex;gap:56px;flex-wrap:wrap}
+footer h4{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;color:var(--slate);margin-bottom:12px;text-transform:lowercase}
+footer li{list-style:none;margin-bottom:8px}
+.legal{width:100%;color:var(--slate);font-size:13px;padding-top:24px;border-top:1px solid var(--graphite);margin-top:8px}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .step{border-right:0;margin-right:0;padding-right:0;border-bottom:1px solid var(--line);padding-bottom:22px}
+  header.top nav a.link{display:none}
+}
+@media (max-width:520px){
+  .steps{grid-template-columns:1fr}
+  .btn{width:100%;justify-content:center}
+  .cta .btn{width:100%}
+  header.top .btn{width:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}.caret{animation:none}.card,.btn{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#top" aria-label="dangar.dev, inicio"><img src="assets/img/dangar-horizontal-acento-negativo.svg" alt="dangar.dev" width="168" height="27"></a>
+    <nav aria-label="Principal">
+      <a class="link" href="#servicios">Servicios</a>
+      <a class="link" href="#proceso">Cómo trabajamos</a>
+      <a class="btn btn-primary" href="https://wa.me/523310959893?text=Hola%2C%20vi%20dangar.dev%20y%20quiero%20platicar%20de%20un%20proyecto.">Hablemos</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero dots">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">// software a la medida · automatización · ia aplicada</p>
+        <h1 class="display">Código que trabaja por ti<span class="caret" aria-hidden="true"></span></h1>
+        <p class="lead">Si algo en tu negocio se repite cada semana, <strong>se puede automatizar</strong>. Construyo el software, la automatización o la IA que lo hace por ti, y te lo entrego funcionando.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://wa.me/523310959893?text=Hola%2C%20vi%20dangar.dev%20y%20quiero%20platicar%20de%20un%20proyecto.">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm5.8 14.05c-.24.68-1.42 1.3-1.96 1.35-.5.05-1.13.07-1.82-.12a16.6 16.6 0 0 1-1.65-.61c-2.9-1.25-4.8-4.17-4.94-4.37-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.4.27-.3.58-.37.78-.37h.56c.18 0 .42-.07.65.5.24.58.82 2 .9 2.15.07.14.12.32.02.5-.1.2-.14.32-.29.5-.14.17-.3.38-.43.5-.14.15-.29.3-.12.6.17.3.75 1.24 1.6 2 1.1.98 2.03 1.28 2.32 1.43.3.14.46.12.63-.07.17-.2.73-.85.92-1.14.2-.3.4-.24.66-.14.28.1 1.7.8 2 .95.3.14.5.22.57.34.07.12.07.7-.17 1.38Z"/></svg>
+            Escríbeme por WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="mailto:hello@dangar.dev">hello@dangar.dev</a>
+        </div>
+        <small>Respondo en horario laboral.</small>
+      </div>
+
+      <div>
+        <div class="term" role="img" aria-label="Ejemplo ilustrativo de una automatización en una terminal">
+          <div class="term-bar"><i></i><i></i><i></i><span>reporte-semanal.sh</span></div>
+<pre><span class="c"># antes: 3 horas copiando datos a mano</span>
+<span class="p">$</span> dangar run reporte-semanal
+
+<span class="ok">✓</span> leyendo ventas del sistema
+<span class="ok">✓</span> cruzando con inventario
+<span class="ok">✓</span> armando el resumen
+<span class="ok">✓</span> enviado a tu correo
+
+<span class="c"># ahora: lunes 8:00, sin que hagas nada</span>
+<span class="p">$</span> <span class="caret" style="width:.55em;height:1.05em;vertical-align:-.15em"></span></pre>
+        </div>
+        <p class="term-note">// ejemplo ilustrativo</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="servicios" class="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">// qué hago</p>
+        <h2 class="display">Tres formas de quitarte trabajo repetitivo</h2>
+        <p>No vendo plantillas ni paquetes cerrados. Primero entiendo cómo trabajas y después construyo solo lo que hace falta.</p>
+      </div>
+      <div class="grid3">
+        <article class="card">
+          <span class="n">01</span>
+          <h3>Software a la medida</h3>
+          <p>Aplicaciones web y sistemas internos hechos para tu forma de operar, no para la de otro negocio.</p>
+          <ul><li>Paneles y sistemas internos</li><li>Portales para clientes</li><li>Integraciones entre tus herramientas</li></ul>
+        </article>
+        <article class="card">
+          <span class="n">02</span>
+          <h3>Automatización</h3>
+          <p>Conecto las herramientas que ya usas para que los datos se muevan solos y nadie los capture dos veces.</p>
+          <ul><li>Reportes automáticos</li><li>Avisos y recordatorios</li><li>Flujos entre hojas, correo y CRM</li></ul>
+        </article>
+        <article class="card">
+          <span class="n">03</span>
+          <h3>IA aplicada</h3>
+          <p>Modelos de lenguaje donde sí ayudan: leer, clasificar, resumir y responder, siempre con una persona al mando.</p>
+          <ul><li>Clasificación de mensajes y documentos</li><li>Asistentes con tus propios datos</li><li>Resúmenes y borradores de respuesta</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="proceso" class="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">// cómo trabajamos</p>
+        <h2 class="display">Claro desde el primer mensaje</h2>
+        <p>Sin letra chica: sabes qué se construye, cuánto cuesta y cuándo se entrega antes de empezar.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><b>01</b><h3>Me cuentas</h3><p>Por WhatsApp me explicas qué tarea te quita más tiempo.</p></div>
+        <div class="step"><b>02</b><h3>Propongo</h3><p>Te mando por escrito el alcance, el precio y los tiempos.</p></div>
+        <div class="step"><b>03</b><h3>Construyo</h3><p>Entregas cortas para que veas avances y corrijas a tiempo.</p></div>
+        <div class="step"><b>04</b><h3>Lo dejo andando</h3><p>Queda funcionando y documentado, y sabes cómo pedir cambios.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <div>
+        <h2 class="display">¿Qué tarea te quita más tiempo?</h2>
+        <p>Cuéntamela en un mensaje. Si se puede automatizar, te digo cómo y cuánto costaría.</p>
+      </div>
+      <div>
+        <a class="btn" href="https://wa.me/523310959893?text=Hola%2C%20vi%20dangar.dev%20y%20quiero%20platicar%20de%20un%20proyecto.">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm5.8 14.05c-.24.68-1.42 1.3-1.96 1.35-.5.05-1.13.07-1.82-.12a16.6 16.6 0 0 1-1.65-.61c-2.9-1.25-4.8-4.17-4.94-4.37-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.4.27-.3.58-.37.78-.37h.56c.18 0 .42-.07.65.5.24.58.82 2 .9 2.15.07.14.12.32.02.5-.1.2-.14.32-.29.5-.14.17-.3.38-.43.5-.14.15-.29.3-.12.6.17.3.75 1.24 1.6 2 1.1.98 2.03 1.28 2.32 1.43.3.14.46.12.63-.07.17-.2.73-.85.92-1.14.2-.3.4-.24.66-.14.28.1 1.7.8 2 .95.3.14.5.22.57.34.07.12.07.7-.17 1.38Z"/></svg>
+          Abrir WhatsApp
+        </a>
+        <a class="alt" href="mailto:hello@dangar.dev">o escribe a hello@dangar.dev</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <img src="assets/img/dangar-horizontal-acento-negativo.svg" alt="dangar.dev" width="150" height="24">
+      <p>Código que trabaja por ti.</p>
+    </div>
+    <div class="cols">
+      <div>
+        <h4>// contacto</h4>
+        <ul>
+          <li><a href="https://wa.me/523310959893">WhatsApp</a></li>
+          <li><a href="mailto:hello@dangar.dev">hello@dangar.dev</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>// redes</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/dangar.dev.mx" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61597626724708" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© 2026 dangar.dev</p>
+  </div>
+</footer>
+
+</body>
+</html>
